@@ -1,7 +1,8 @@
 from pygame import *
+import audio
 
-
-def create_menu(options, audio):
+def create_menu(options, audiopath, audioname):
+    audio.load(audiopath, audioname)
     while True:
         for evnt in event.get():
             if evnt.type == KEYDOWN:
@@ -16,5 +17,5 @@ def create_menu(options, audio):
                 if evnt.key == K_5 and options == 5:
                     return 5
                 if evnt.key == K_SPACE:
-                    print("AUDIO")
+                    audio.play(audioname)
                     
