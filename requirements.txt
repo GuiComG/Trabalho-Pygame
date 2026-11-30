@@ -1,0 +1,4 @@
+cffi==2.1.1
+prismatoid==0.18.4
+pycparser==3.12
+pygame-ce==2.5.8
