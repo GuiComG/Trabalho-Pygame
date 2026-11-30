@@ -3,6 +3,7 @@ import audio
 
 def create_menu(options, audiopath, audioname):
     audio.load(audiopath, audioname)
+    audio.play(audioname)
     while True:
         for evnt in event.get():
             if evnt.type == KEYDOWN:
