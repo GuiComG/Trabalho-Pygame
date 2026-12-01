@@ -19,4 +19,8 @@ def create_menu(options, audiopath, audioname):
                     return 5
                 if evnt.key == K_SPACE:
                     audio.play(audioname)
+                if evnt.key == K_ESCAPE:
+                    return 0
+            if evnt.type == QUIT:
+                return 0 
                     

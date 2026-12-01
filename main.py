@@ -11,7 +11,8 @@ init()
 def startermenutest():
     dir = Path(__file__).resolve().parent
     filepath = dir / "testmenu.ogg"
-    create_menu(3, filepath, "testmenu")
+    result = create_menu(3, filepath, "testmenu")
+    return result
 
 while running:
     window.blit(pylogo, (200, 100))
@@ -19,5 +20,6 @@ while running:
     for evnt in event.get():
         if evnt.type == QUIT:
             running = False
-        startermenutest()
-        
+    result = startermenutest()
+    if result == 0:
+        running = False
