@@ -1,15 +1,12 @@
 from pygame import *
-import audio
 
-def play_no_overlay(audioname):
-    if audioname in audio._sounds:
-        audio.stop(audioname)
-    audio.play(audioname)
-    
-def create_menu(options, audiopath, audioname):
-    audio.load(audiopath, audioname)
-    play_no_overlay(audioname)
+clk = time.Clock()
+
+def create_menu(options, snd):
+    mixer.Channel(0).stop()
+    mixer.Channel(0).play(snd)
     while True:
+        clk.tick(60)
         for evnt in event.get():
             if evnt.type == KEYDOWN:
                 if evnt.key == K_1 and options >= 1:
@@ -23,9 +20,9 @@ def create_menu(options, audiopath, audioname):
                 if evnt.key == K_5 and options == 5:
                     return 5
                 if evnt.key == K_SPACE:
-                    play_no_overlay(audioname)
+                    mixer.Channel(0).stop()
+                    mixer.Channel(0).play(snd)
                 if evnt.key == K_ESCAPE:
                     return 0
             if evnt.type == QUIT:
-                return 0 
-                    
+                return 0
