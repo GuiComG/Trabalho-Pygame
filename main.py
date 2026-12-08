@@ -4,11 +4,12 @@ from menu import create_menu
 from pathlib import Path
 import threading
 import random
+import sys
 from time import sleep as wait
 
 running = True
 window = create_window(800, 600, "QUIZZES SUPER ULTRA MEGA HIPER  D I V E R T I D O S  (E EDUCATIVOS) SOBRE PYGAME", (255, 231, 113))
-dir = Path(__file__).resolve().parent
+dir = Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parent
 
 pyscotIDLE = image.load(str(dir / "Sprites" / "pyscotIDLE.bmp"))
 pyscotIDLEsmall = transform.smoothscale_by(pyscotIDLE, 0.45)
