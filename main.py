@@ -6,7 +6,7 @@ import threading
 from time import sleep as wait
 
 running = True
-window = create_window(800, 600, "Mudar depois", (255, 231, 113))
+window = create_window(800, 600, "QUIZZES SUPER ULTRA MEGA HIPER  D I V E R T I D O S  (E EDUCATIVOS) SOBRE PYGAME", (255, 231, 113))
 dir = Path(__file__).resolve().parent
 
 pyscotIDLE = image.load(str(dir / "Sprites" / "pyscotIDLE.bmp"))
